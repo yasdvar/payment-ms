@@ -1,0 +1,36 @@
+services:
+  payment-db:
+    image: postgres:16
+    container_name: payment-db
+    environment:
+      POSTGRES_DB: paymentdb
+      POSTGRES_USER: ${POSTGRES_USER:-paymentuser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paymentpass}
+    ports:
+      - "5433:5432"
+    volumes:
+      - payment-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paymentuser} -d paymentdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  payment-ms:
+    build: .
+    container_name: payment-ms
+    depends_on:
+      payment-db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://payment-db:5432/paymentdb
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-paymentuser}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-paymentpass}
+      ACCOUNT_SERVICE_URL: ${ACCOUNT_SERVICE_URL:-http://host.docker.internal:8081}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8082:8082"
+
+volumes:
+  payment-db-data:

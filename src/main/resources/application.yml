@@ -1,0 +1,62 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-ms
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/paymentdb}
+    username: ${SPRING_DATASOURCE_USERNAME:paymentuser}
+    password: ${SPRING_DATASOURCE_PASSWORD:paymentpass}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  cloud:
+    openfeign:
+      client:
+        config:
+          account-ms:
+            connect-timeout: 3000
+            read-timeout: 3000
+
+account-service:
+  url: ${ACCOUNT_SERVICE_URL:http://localhost:8081}
+
+# Bonus 3: Resilience4j Circuit Breaker (4xx xətaları circuit breaker-i açmır)
+resilience4j:
+  circuitbreaker:
+    instances:
+      accountService:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        ignore-exceptions:
+          - az.bank.payment.exception.AccountNotFoundException
+          - az.bank.payment.exception.UnauthorizedException
+          - az.bank.payment.exception.ForbiddenException
+          - az.bank.payment.exception.BadRequestException
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
+  level:
+    az.bank.payment.client.AccountClient: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    try-it-out-enabled: true

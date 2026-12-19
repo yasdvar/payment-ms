@@ -1,0 +1,22 @@
+-- 20 seed payments referencing account-ms accounts 1..8 (no cross-DB FK)
+INSERT INTO payments (account_id, account_number, amount, currency, description, status, created_at) VALUES
+(1, 'AZ0000000000000001', 120.50, 'AZN', 'Kommunal ödəniş',         'COMPLETED', CURRENT_TIMESTAMP),
+(1, 'AZ0000000000000001', 45.00,  'AZN', 'İnternet abunəliyi',      'COMPLETED', CURRENT_TIMESTAMP),
+(1, 'AZ0000000000000001', 210.00, 'AZN', 'Market alış-verişi',      'COMPLETED', CURRENT_TIMESTAMP),
+(1, 'AZ0000000000000001', 15.90,  'AZN', 'Mobil balans artımı',     'COMPLETED', CURRENT_TIMESTAMP),
+(2, 'AZ0000000000000002', 99.99,  'USD', 'Cloud hosting',           'COMPLETED', CURRENT_TIMESTAMP),
+(2, 'AZ0000000000000002', 25.00,  'USD', 'Domain yenilənməsi',      'COMPLETED', CURRENT_TIMESTAMP),
+(2, 'AZ0000000000000002', 350.00, 'USD', 'Aviabilet',               'COMPLETED', CURRENT_TIMESTAMP),
+(3, 'AZ0000000000000003', 80.00,  'EUR', 'Onlayn kurs',             'COMPLETED', CURRENT_TIMESTAMP),
+(3, 'AZ0000000000000003', 42.50,  'EUR', 'Kitab sifarişi',          'COMPLETED', CURRENT_TIMESTAMP),
+(3, 'AZ0000000000000003', 150.00, 'EUR', 'Otel bronu',              'COMPLETED', CURRENT_TIMESTAMP),
+(4, 'AZ0000000000000004', 60.00,  'AZN', 'Bloklanmış hesab sınağı', 'FAILED',    CURRENT_TIMESTAMP),
+(5, 'AZ0000000000000005', 10.00,  'AZN', 'Kofe',                    'COMPLETED', CURRENT_TIMESTAMP),
+(5, 'AZ0000000000000005', 22.00,  'AZN', 'Taksi',                   'COMPLETED', CURRENT_TIMESTAMP),
+(6, 'AZ0000000000000006', 19.99,  'USD', 'Bağlı hesab sınağı',      'FAILED',    CURRENT_TIMESTAMP),
+(7, 'AZ0000000000000007', 500.00, 'AZN', 'Kirayə ödənişi',          'COMPLETED', CURRENT_TIMESTAMP),
+(7, 'AZ0000000000000007', 175.00, 'AZN', 'Sığorta',                 'COMPLETED', CURRENT_TIMESTAMP),
+(7, 'AZ0000000000000007', 65.00,  'AZN', 'Aptek',                   'COMPLETED', CURRENT_TIMESTAMP),
+(7, 'AZ0000000000000007', 88.40,  'AZN', 'Restoran',                'COMPLETED', CURRENT_TIMESTAMP),
+(8, 'AZ0000000000000008', 29.00,  'EUR', 'SaaS lisenziyası',        'COMPLETED', CURRENT_TIMESTAMP),
+(8, 'AZ0000000000000008', 110.00, 'EUR', 'Tədbir bileti',           'PENDING',   CURRENT_TIMESTAMP);
